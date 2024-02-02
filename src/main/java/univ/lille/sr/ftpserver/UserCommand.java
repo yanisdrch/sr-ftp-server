@@ -6,10 +6,6 @@ public class UserCommand extends Command {
             super(argument);
         }
 
-        public void execute() {
-            System.out.println("TODO");
-        }
-
         
 
 

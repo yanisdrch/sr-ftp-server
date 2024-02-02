@@ -16,7 +16,7 @@ public class CommandParser {
             case "USER":
                 return new UserCommand(argument);
             default:
-                return null; // Retourne null si la commande n'est pas reconnue
+                return null;
         }
     }
 }
