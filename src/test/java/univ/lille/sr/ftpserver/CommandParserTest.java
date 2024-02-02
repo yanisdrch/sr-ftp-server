@@ -1,54 +1,30 @@
 package univ.lille.sr.ftpserver;
-import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class CommandParserTest {
-    private CommandParser parser;
+    @Test
+    public void testParseUserCommand() {
+        CommandParser parser = new CommandParser();
+        Command command = parser.parse("USER arg");
 
-    @Before
-    public void setUp() {
-        parser = new CommandParser();
+        assertTrue(command instanceof UserCommand);
+        assertEquals("arg", command.getArgument());
     }
 
     @Test
-    public void validCommandTest() {
-        String command = "VALID";
-        String[] parsedCommand = parser.parse(command);
-        assertEquals("VALID", parsedCommand[0]);
-        assertNull(parsedCommand[1]);
+    public void testParseUnknownCommand() {
+        CommandParser parser = new CommandParser();
+        Command command = parser.parse("UNKNOWN arg");
+
+        assertNull(command);
     }
 
     @Test
-    public void validCommandWithArgumentTest() {
-        String command = "VALID argument";
-        String[] parsedCommand = parser.parse(command);
-        assertEquals("VALID", parsedCommand[0]);
-        assertEquals("argument", parsedCommand[1]);
-    }
+    public void testParseCommandWithTooManyArguments() {
+        CommandParser parser = new CommandParser();
+        Command command = parser.parse("USER arg1 arg2");
 
-    @Test
-    public void invalidCommandWithMultipleArgumentsTest() {
-        String command = "VALID argument1 argument2";
-        String[] parsedCommand = parser.parse(command);
-        assertNull(parsedCommand);
+        assertNull(command);
     }
-
-    @Test
-    public void lowerCaseTest() {
-        String command = "valid";
-        String[] parsedCommand = parser.parse(command);
-        assertEquals("VALID", parsedCommand[0]);
-        assertNull(parsedCommand[1]);
-    }
-
-    @Test
-    public void lowerAndUpperCaseTest() {
-        String command = "vAlId";
-        String[] parsedCommand = parser.parse(command);
-        assertEquals("VALID", parsedCommand[0]);
-        assertNull(parsedCommand[1]);
-    }
-
-    
 }
