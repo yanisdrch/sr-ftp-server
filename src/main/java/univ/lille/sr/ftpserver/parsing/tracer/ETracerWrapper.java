@@ -1,0 +1,16 @@
+package univ.lille.sr.ftpserver.parsing.tracer;
+
+public enum ETracerWrapper {
+    USER(new UserTracer()),
+    PASS(new PasswordTracer());
+
+    private final ITracer tracer;
+
+    ETracerWrapper(ITracer tracer) {
+        this.tracer = tracer;
+    }
+
+    public ITracer getTracer() {
+        return this.tracer;
+    }
+}
