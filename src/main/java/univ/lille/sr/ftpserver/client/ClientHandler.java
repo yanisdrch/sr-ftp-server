@@ -1,5 +1,7 @@
 package univ.lille.sr.ftpserver.client;
 
+import univ.lille.sr.ftpserver.cmd.Cmd;
+import univ.lille.sr.ftpserver.parsing.MessageParser;
 import univ.lille.sr.ftpserver.server.MainServer;
 
 import java.io.IOException;
@@ -16,11 +18,11 @@ public class ClientHandler extends Thread{
     @Override
     public void run() {
         String input;
+        MessageParser parser = new MessageParser();
         try {
             while ((input = this.client.receive()) != null) {
-                // treat the message etc...
-                System.out.println(input);
-                this.client.send("Yup");
+                Cmd cmd = parser.parserCmd(input);
+                this.send(cmd.toString());
             }
         }catch (IOException e){
             System.out.println("IO Error: " + e.getMessage());

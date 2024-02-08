@@ -1,0 +1,14 @@
+package univ.lille.sr.ftpserver.cmd;
+
+import java.util.List;
+
+public class UnknownCmd extends Cmd{
+    public UnknownCmd(List<String> args) {
+        super(args);
+    }
+
+    @Override
+    public String toString() {
+        return "UnknownCmd";
+    }
+}
