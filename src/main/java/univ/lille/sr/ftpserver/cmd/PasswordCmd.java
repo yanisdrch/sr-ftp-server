@@ -8,6 +8,11 @@ public class PasswordCmd extends Cmd {
     }
 
     @Override
+    public void accept(CmdHandler handler) {
+        handler.execute(this);
+    }
+
+    @Override
     public String toString() {
         return "PasswordCmd [args=" + args + "]";
     }

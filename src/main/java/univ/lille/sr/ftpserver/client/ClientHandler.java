@@ -23,6 +23,7 @@ public class ClientHandler extends Thread{
             while ((input = this.client.receive()) != null) {
                 Cmd cmd = parser.parserCmd(input);
                 this.send(cmd.toString());
+                this.server.receive(cmd);
             }
         }catch (IOException e){
             System.out.println("IO Error: " + e.getMessage());

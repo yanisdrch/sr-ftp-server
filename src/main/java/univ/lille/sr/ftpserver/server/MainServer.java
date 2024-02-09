@@ -2,6 +2,8 @@ package univ.lille.sr.ftpserver.server;
 
 import univ.lille.sr.ftpserver.client.Client;
 import univ.lille.sr.ftpserver.client.ClientHandler;
+import univ.lille.sr.ftpserver.cmd.Cmd;
+import univ.lille.sr.ftpserver.cmd.CmdHandler;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -12,10 +14,13 @@ import java.util.List;
 public class MainServer {
     private ServerSocket server;
     private List<ClientHandler> clients;
+    private CmdHandler cmdHandler;
+
     public MainServer(int port) {
         try {
             this.server = new ServerSocket(port);
             this.clients = new ArrayList<>();
+            this.cmdHandler = new CmdHandler();
         } catch (IOException e) {
             System.out.println("Error creating server socket");
         }
@@ -34,6 +39,10 @@ public class MainServer {
                 System.out.println("Error accepting client");
             }
         }
+    }
+
+    public void receive(Cmd cmd) {
+        cmd.accept(this.cmdHandler);
     }
 
     public void remove(ClientHandler goneClient) {

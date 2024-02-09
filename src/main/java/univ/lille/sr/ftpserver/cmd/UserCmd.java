@@ -8,6 +8,11 @@ public class UserCmd extends Cmd {
     }
 
     @Override
+    public void accept(CmdHandler handler) {
+        handler.execute(this);
+    }
+
+    @Override
     public String toString() {
         return "UserCmd [args=" + args + "]";
     }

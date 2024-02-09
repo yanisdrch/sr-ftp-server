@@ -8,5 +8,7 @@ public abstract class Cmd {
         this.args = args;
     }
 
+    public abstract void accept(CmdHandler handler);
+
     public abstract String toString();
 }
