@@ -2,13 +2,15 @@ package univ.lille.sr.ftpserver.cmd;
 
 import java.util.List;
 
+import univ.lille.sr.ftpserver.context.CmdContext;
+
 public abstract class Cmd {
     protected List<String> args;
     public Cmd(List<String> args) {
         this.args = args;
     }
 
-    public abstract void accept(CmdHandler handler);
-
     public abstract String toString();
+
+    public abstract void execute(CmdContext context);
 }

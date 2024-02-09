@@ -1,6 +1,7 @@
 package univ.lille.sr.ftpserver.client;
 
 import univ.lille.sr.ftpserver.cmd.Cmd;
+import univ.lille.sr.ftpserver.context.CmdContext;
 import univ.lille.sr.ftpserver.parsing.MessageParser;
 import univ.lille.sr.ftpserver.server.MainServer;
 
@@ -23,7 +24,9 @@ public class ClientHandler extends Thread{
             while ((input = this.client.receive()) != null) {
                 Cmd cmd = parser.parserCmd(input);
                 this.send(cmd.toString());
-                this.server.receive(cmd);
+                // LE CONTEXTE A REFAIRE/REPLACER
+                CmdContext context = new CmdContext();
+                cmd.execute(context);
             }
         }catch (IOException e){
             System.out.println("IO Error: " + e.getMessage());
