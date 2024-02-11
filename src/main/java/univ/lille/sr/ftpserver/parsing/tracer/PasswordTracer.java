@@ -6,7 +6,7 @@ import univ.lille.sr.ftpserver.cmd.PasswordCmd;
 import java.util.List;
 
 public class PasswordTracer implements ITracer{
-    private final String tracerRegex = "PASS [a-zA-Z0-9]+";
+    private final String tracerRegex = "PASS(?: [a-zA-Z0-9]+)?$";
 
     public boolean checkCmd(String message) {
         return message.matches(tracerRegex);

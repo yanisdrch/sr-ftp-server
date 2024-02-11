@@ -1,6 +1,9 @@
 package univ.lille.sr.ftpserver.client;
 
+import univ.lille.sr.ftpserver.auth.UserAuth;
 import univ.lille.sr.ftpserver.cmd.Cmd;
+import univ.lille.sr.ftpserver.cmd.PasswordCmd;
+import univ.lille.sr.ftpserver.cmd.UserCmd;
 import univ.lille.sr.ftpserver.context.CmdContext;
 import univ.lille.sr.ftpserver.parsing.MessageParser;
 import univ.lille.sr.ftpserver.server.MainServer;
@@ -23,9 +26,8 @@ public class ClientHandler extends Thread{
         try {
             while ((input = this.client.receive()) != null) {
                 Cmd cmd = parser.parserCmd(input);
-                this.send(cmd.toString());
                 // LE CONTEXTE A REFAIRE/REPLACER
-                CmdContext context = new CmdContext();
+                CmdContext context = cmd.getCmdContext(this);
                 cmd.execute(context);
             }
         }catch (IOException e){
@@ -43,4 +45,17 @@ public class ClientHandler extends Thread{
     public void close() {
         this.client.close();
     }
+
+    public CmdContext createCurrrentCmdContext(UserCmd userCmd) {
+        Client client = this.client;
+        UserAuth servUserAuth = this.server.getUserAuth();
+        return new CmdContext(client, servUserAuth);
+    }
+
+    public CmdContext createCurrrentCmdContext(PasswordCmd userCmd) {
+        Client client = this.client;
+        UserAuth servUserAuth = this.server.getUserAuth();
+        return new CmdContext(client, servUserAuth);
+    }
+
 }
