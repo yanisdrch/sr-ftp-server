@@ -2,6 +2,8 @@ package univ.lille.sr.ftpserver.server;
 
 import univ.lille.sr.ftpserver.client.Client;
 import univ.lille.sr.ftpserver.client.ClientHandler;
+import univ.lille.sr.ftpserver.cmd.Cmd;
+import univ.lille.sr.ftpserver.context.CmdContext;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -12,6 +14,7 @@ import java.util.List;
 public class MainServer {
     private ServerSocket server;
     private List<ClientHandler> clients;
+
     public MainServer(int port) {
         try {
             this.server = new ServerSocket(port);

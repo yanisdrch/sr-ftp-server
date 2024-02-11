@@ -2,7 +2,8 @@ package univ.lille.sr.ftpserver.parsing.tracer;
 
 public enum ETracerWrapper {
     USER(new UserTracer()),
-    PASS(new PasswordTracer());
+    PASS(new PasswordTracer()),
+    PASV(new PasvTracer());
 
     private final ITracer tracer;
 
