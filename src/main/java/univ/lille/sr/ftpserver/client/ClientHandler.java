@@ -1,10 +1,8 @@
 package univ.lille.sr.ftpserver.client;
 
-import univ.lille.sr.ftpserver.auth.UserAuth;
-import univ.lille.sr.ftpserver.cmd.Cmd;
-import univ.lille.sr.ftpserver.cmd.PasswordCmd;
-import univ.lille.sr.ftpserver.cmd.UserCmd;
+import univ.lille.sr.ftpserver.cmd.*;
 import univ.lille.sr.ftpserver.context.CmdContext;
+import univ.lille.sr.ftpserver.context.CmdContextBuilder;
 import univ.lille.sr.ftpserver.parsing.MessageParser;
 import univ.lille.sr.ftpserver.server.MainServer;
 
@@ -26,7 +24,6 @@ public class ClientHandler extends Thread{
         try {
             while ((input = this.client.receive()) != null) {
                 Cmd cmd = parser.parserCmd(input);
-                // LE CONTEXTE A REFAIRE/REPLACER
                 CmdContext context = cmd.getCmdContext(this);
                 cmd.execute(context);
             }
@@ -47,15 +44,28 @@ public class ClientHandler extends Thread{
     }
 
     public CmdContext createCurrrentCmdContext(UserCmd userCmd) {
-        Client client = this.client;
-        UserAuth servUserAuth = this.server.getUserAuth();
-        return new CmdContext(client, servUserAuth);
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setUserAuth(this.server.getUserAuth())
+                .build();
     }
 
     public CmdContext createCurrrentCmdContext(PasswordCmd userCmd) {
-        Client client = this.client;
-        UserAuth servUserAuth = this.server.getUserAuth();
-        return new CmdContext(client, servUserAuth);
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setUserAuth(this.server.getUserAuth())
+                .build();
     }
 
+    public CmdContext createCurrrentCmdContext(UnknownCmd cmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .build();
+    }
+
+    public CmdContext createCurrrentCmdContext(PasvCmd pasvCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .build();
+    }
 }
