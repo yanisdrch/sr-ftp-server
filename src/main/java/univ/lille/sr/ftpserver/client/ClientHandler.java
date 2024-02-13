@@ -50,14 +50,14 @@ public class ClientHandler extends Thread{
                 .build();
     }
 
-    public CmdContext createCurrrentCmdContext(PasswordCmd userCmd) {
+    public CmdContext createCurrrentCmdContext(PasswordCmd passwordCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .setUserAuth(this.server.getUserAuth())
                 .build();
     }
 
-    public CmdContext createCurrrentCmdContext(UnknownCmd cmd) {
+    public CmdContext createCurrrentCmdContext(UnknownCmd uCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .build();
