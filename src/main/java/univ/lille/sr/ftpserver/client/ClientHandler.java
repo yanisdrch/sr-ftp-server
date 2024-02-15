@@ -11,15 +11,18 @@ import java.io.IOException;
 public class ClientHandler extends Thread{
     private final MainServer server;
     private final Client client;
+    private String path;
 
-    public ClientHandler(MainServer server, Client client){
+    public ClientHandler(MainServer server, Client client, String path){
         this.server = server;
         this.client = client;
+        this.path = path;
     }
 
     @Override
     public void run() {
         String input;
+        System.out.println(this.path);
         MessageParser parser = new MessageParser();
         try {
             while ((input = this.client.receive()) != null) {
@@ -66,6 +69,13 @@ public class ClientHandler extends Thread{
     public CmdContext createCurrrentCmdContext(PasvCmd pasvCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
+                .build();
+    }
+
+    public CmdContext createCurrrentCmdContext(ListCmd listCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setPath(this.path)
                 .build();
     }
 }

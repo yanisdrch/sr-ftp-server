@@ -7,10 +7,12 @@ import univ.lille.sr.ftpserver.client.Client;
 public class CmdContext {
     private Client client;
     private UserAuth userAuth;
+    private String path;
 
-    public CmdContext(Client client, UserAuth userAuth) {
+    public CmdContext(Client client, UserAuth userAuth, String path) {
         this.client = client;
         this.userAuth = userAuth;
+        this.path = path;
     }
 
     public Client getClient() {
@@ -19,5 +21,8 @@ public class CmdContext {
 
     public UserAuth getUserAuth() {
         return this.userAuth;
+    }
+    public String getPath() {
+        return this.path;
     }
 }

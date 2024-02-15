@@ -24,6 +24,6 @@ public class CmdContextBuilder {
     }
 
     public CmdContext build() {
-        return new CmdContext(this.client, this.userAuth);
+        return new CmdContext(this.client, this.userAuth, this.path);
     }
 }
