@@ -26,7 +26,8 @@ public class PasvCmd extends Cmd {
             if (con.getAuthState() == AuthState.AUTHENTICATED) {
                 ServerSocket serverSocket = new ServerSocket(0);
                 int port = serverSocket.getLocalPort();
-                con.send(PasvCmd.ENTERING_PASV + " (127,0,0,1," + (port >> 8) + "," + (port & 0xff) + ")");
+                String ipAddress = serverSocket.getInetAddress().getHostAddress();
+                con.send(PasvCmd.ENTERING_PASV + " (" + ipAddress.replace('.', ',') + "," + (port >> 8) + "," + (port & 0xff) + ")");
                 
                 serverSocket.setSoTimeout(60000);
                 serverSocket.accept();
@@ -36,13 +37,15 @@ public class PasvCmd extends Cmd {
             else {
                 con.send(PasvCmd.NOT_AUTHENTICATED);
             }
-            
+
         } catch (SocketTimeoutException e) {
             con.send(PasvCmd.PASV_TIMEOUT);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+
 
     @Override
     public CmdContext getCmdContext(ClientHandler clientHandler) {
