@@ -6,7 +6,7 @@ import univ.lille.sr.ftpserver.cmd.UserCmd;
 import java.util.List;
 
 public class UserTracer implements ITracer {
-    private final String tracerRegex = "USER [a-zA-Z0-9]+";
+    private final String tracerRegex = "USER(?: [a-zA-Z0-9]+)?$";
 
    public boolean checkCmd(String message) {
         return message.matches(tracerRegex);

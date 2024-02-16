@@ -1,21 +1,23 @@
 package univ.lille.sr.ftpserver.context;
 
-import java.util.ArrayList;
-import java.util.List;
+import univ.lille.sr.ftpserver.auth.UserAuth;
+import univ.lille.sr.ftpserver.client.Client;
 
 
 public class CmdContext {
-    private final List<String> params;
+    private Client client;
+    private UserAuth userAuth;
 
-    public CmdContext() {
-        this.params = new ArrayList<>();
+    public CmdContext(Client client, UserAuth userAuth) {
+        this.client = client;
+        this.userAuth = userAuth;
     }
 
-    public void addParam(String param) {
-        this.params.add(param);
+    public Client getClient() {
+        return this.client;
     }
 
-    public List<String> getParams() {
-        return this.params;
+    public UserAuth getUserAuth() {
+        return this.userAuth;
     }
 }
