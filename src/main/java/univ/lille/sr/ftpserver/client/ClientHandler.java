@@ -1,7 +1,8 @@
 package univ.lille.sr.ftpserver.client;
 
-import univ.lille.sr.ftpserver.cmd.Cmd;
+import univ.lille.sr.ftpserver.cmd.*;
 import univ.lille.sr.ftpserver.context.CmdContext;
+import univ.lille.sr.ftpserver.context.CmdContextBuilder;
 import univ.lille.sr.ftpserver.parsing.MessageParser;
 import univ.lille.sr.ftpserver.server.MainServer;
 
@@ -23,9 +24,7 @@ public class ClientHandler extends Thread{
         try {
             while ((input = this.client.receive()) != null) {
                 Cmd cmd = parser.parserCmd(input);
-                this.send(cmd.toString());
-                // LE CONTEXTE A REFAIRE/REPLACER
-                CmdContext context = new CmdContext();
+                CmdContext context = cmd.getCmdContext(this);
                 cmd.execute(context);
             }
         }catch (IOException e){
@@ -42,5 +41,31 @@ public class ClientHandler extends Thread{
 
     public void close() {
         this.client.close();
+    }
+
+    public CmdContext createCurrrentCmdContext(UserCmd userCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setUserAuth(this.server.getUserAuth())
+                .build();
+    }
+
+    public CmdContext createCurrrentCmdContext(PasswordCmd passwordCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setUserAuth(this.server.getUserAuth())
+                .build();
+    }
+
+    public CmdContext createCurrrentCmdContext(UnknownCmd uCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .build();
+    }
+
+    public CmdContext createCurrrentCmdContext(PasvCmd pasvCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .build();
     }
 }

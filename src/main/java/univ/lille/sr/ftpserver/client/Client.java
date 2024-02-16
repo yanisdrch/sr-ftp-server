@@ -1,5 +1,7 @@
 package univ.lille.sr.ftpserver.client;
 
+import univ.lille.sr.ftpserver.auth.AuthState;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -11,10 +13,13 @@ public class Client {
     private final PrintWriter out;
     private final BufferedReader in;
 
+    private AuthState state;
+
     public Client(Socket socket) throws IOException {
         this.socket = socket;
         this.out = new PrintWriter(socket.getOutputStream(), true);
         this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        this.state = AuthState.NOT_AUTHENTICATED;
     }
 
     public void send(String message) {
@@ -33,5 +38,17 @@ public class Client {
         } catch (IOException e) {
             System.out.println("Error closing socket");
         }
+    }
+
+    public AuthState getAuthState() {
+        return this.state;
+    }
+
+    public void setAuthState(AuthState state) {
+        this.state = state;
+    }
+
+    public void resetAuthState() {
+        this.state = AuthState.NOT_AUTHENTICATED;
     }
 }
