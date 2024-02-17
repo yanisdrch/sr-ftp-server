@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.SocketTimeoutException;
 import java.util.List;
+import java.net.Socket;
+
 
 import univ.lille.sr.ftpserver.auth.AuthState;
 import univ.lille.sr.ftpserver.client.Client;
@@ -24,15 +26,14 @@ public class PasvCmd extends Cmd {
         
         try {
             if (con.getAuthState() == AuthState.AUTHENTICATED) {
-                con.setDataSocket(new ServerSocket(0));
-                int port = con.getDataSocket().getLocalPort();
-                String ipAddress = con.getDataSocket().getInetAddress().getHostAddress();
+                con.setServerDataSocket(new ServerSocket(0));
+                int port = con.getServerDataSocket().getLocalPort();
+                String ipAddress = con.getServerDataSocket().getInetAddress().getHostAddress();
                 con.send(PasvCmd.ENTERING_PASV + " (" + ipAddress.replace('.', ',') + "," + (port >> 8) + "," + (port & 0xff) + ")");
                 
-                con.getDataSocket().setSoTimeout(60000);
-                con.getDataSocket().accept();
-
-                con.getDataSocket().close();
+                con.getServerDataSocket().setSoTimeout(60000);
+                Socket dataSocket = con.getServerDataSocket().accept();
+                con.setDataSocket(dataSocket);
             }
             else {
                 con.send(PasvCmd.NOT_AUTHENTICATED);
