@@ -21,7 +21,7 @@ public class MainServer {
         try {
             this.server = new ServerSocket(port);
             this.clients = new ArrayList<>();
-            this.userAuth = new UserAuth("Anonymous", "Anonymous");
+            this.userAuth = new UserAuth("ano", "ano");
         } catch (IOException e) {
             System.out.println("Error creating server socket");
         }
