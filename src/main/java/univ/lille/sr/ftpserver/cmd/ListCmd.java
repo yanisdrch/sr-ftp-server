@@ -1,5 +1,6 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import univ.lille.sr.ftpserver.auth.AuthState;
 import univ.lille.sr.ftpserver.client.ClientHandler;
 import univ.lille.sr.ftpserver.context.CmdContext;
 
@@ -7,13 +8,22 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.attribute.BasicFileAttributes;
+import java.nio.file.attribute.FileTime;
 import java.nio.file.attribute.PosixFilePermission;
 import java.nio.file.attribute.PosixFilePermissions;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 public class ListCmd extends Cmd{
+
+    public static final String DATA_TRANSFER_OK = "150 Here comes the directory listing.";
+    public static final String DATE_FORMAT = "MM dd yyyy ";
+    public static final String NOT_LOGGED_IN = "530 Not logged in.";
+
     public ListCmd(List<String> args) {
         super(args);
     }
@@ -25,7 +35,12 @@ public class ListCmd extends Cmd{
 
     @Override
     public void execute(CmdContext context) {
-        System.out.print(this.getDirectoryContent(context.getPath()));
+        if (context.getClient().getAuthState() == AuthState.AUTHENTICATED){
+            System.out.print(this.getDirectoryContent(context.getPath()));
+            context.getClient().send(DATA_TRANSFER_OK);
+        }else{
+            context.getClient().send(NOT_LOGGED_IN);
+        }
     }
 
     @Override
@@ -46,14 +61,14 @@ public class ListCmd extends Cmd{
                 file.length(),
                 this.getFileOwner(file),
                 this.getFileGroup(file),
-                this.getFileDate(file),
+                this.formatFileDate(this.getFileDate(file)),
                 file.getName());
     }
 
     private String getFileGroup(File file){
         try{
             return Files.getAttribute(file.toPath(), "posix:group").toString();
-        }catch (IOException e){
+        }catch (IOException | UnsupportedOperationException e){
             return "unknown";
         }
     }
@@ -65,11 +80,17 @@ public class ListCmd extends Cmd{
         }
     }
 
-    private String getFileDate(File file){
+    private String formatFileDate(FileTime fileTime){
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(DATE_FORMAT);
+
+        return simpleDateFormat.format( new Date( fileTime.toMillis() ) );
+    }
+
+    private FileTime getFileDate(File file){
         try{
-            return Files.readAttributes(file.toPath(), BasicFileAttributes.class).creationTime().toString();
-        }catch (IOException e){
-            return "unknown";
+            return Files.readAttributes(file.toPath(), BasicFileAttributes.class).creationTime();
+        }catch (IOException | UnsupportedOperationException e){
+            return FileTime.from(0, TimeUnit.MILLISECONDS);
         }
     }
 
@@ -77,7 +98,7 @@ public class ListCmd extends Cmd{
         try{
             Set<PosixFilePermission> permissions = Files.getPosixFilePermissions(file.toPath());
             return PosixFilePermissions.toString(permissions);
-        }catch (IOException e){
+        }catch (IOException | UnsupportedOperationException e){
             return "---------";
         }
     }
