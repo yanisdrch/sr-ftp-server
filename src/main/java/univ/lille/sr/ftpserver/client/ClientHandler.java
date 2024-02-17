@@ -3,6 +3,7 @@ package univ.lille.sr.ftpserver.client;
 import univ.lille.sr.ftpserver.cmd.*;
 import univ.lille.sr.ftpserver.context.CmdContext;
 import univ.lille.sr.ftpserver.context.CmdContextBuilder;
+import univ.lille.sr.ftpserver.data.DataHandler;
 import univ.lille.sr.ftpserver.parsing.MessageParser;
 import univ.lille.sr.ftpserver.server.MainServer;
 
@@ -12,11 +13,13 @@ public class ClientHandler extends Thread{
     private final MainServer server;
     private final Client client;
     private String path;
+    private final DataHandler dataHandler;
 
     public ClientHandler(MainServer server, Client client, String path){
         this.server = server;
         this.client = client;
         this.path = path;
+        this.dataHandler = new DataHandler();
     }
 
     @Override
@@ -76,6 +79,7 @@ public class ClientHandler extends Thread{
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .setPath(this.path)
+                .setDataHandler(this.dataHandler)
                 .build();
     }
 }

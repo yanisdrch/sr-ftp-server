@@ -6,6 +6,7 @@ import univ.lille.sr.ftpserver.context.CmdContext;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.attribute.FileTime;
@@ -37,6 +38,9 @@ public class ListCmd extends Cmd{
     public void execute(CmdContext context) {
         if (context.getClient().getAuthState() == AuthState.AUTHENTICATED){
             System.out.print(this.getDirectoryContent(context.getPath()));
+            context.getDataHandler().setDataToSend(
+                    this.getDirectoryContent(context.getPath()).getBytes(StandardCharsets.UTF_8)
+            );
             context.getClient().send(DATA_TRANSFER_OK);
         }else{
             context.getClient().send(NOT_LOGGED_IN);
