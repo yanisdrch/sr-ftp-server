@@ -21,14 +21,14 @@ public class PasvCmd extends Cmd {
 
     public void execute(CmdContext context) {
         Client con = context.getClient();
-        
+
         try {
             if (con.getAuthState() == AuthState.AUTHENTICATED) {
                 ServerSocket serverSocket = new ServerSocket(0);
                 int port = serverSocket.getLocalPort();
                 String ipAddress = serverSocket.getInetAddress().getHostAddress();
                 con.send(PasvCmd.ENTERING_PASV + " (" + ipAddress.replace('.', ',') + "," + (port >> 8) + "," + (port & 0xff) + ")");
-                
+
                 serverSocket.setSoTimeout(60000);
                 serverSocket.accept();
 
