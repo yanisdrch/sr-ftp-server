@@ -7,9 +7,12 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.net.ServerSocket;
+
 
 public class Client {
     private final Socket socket;
+    private ServerSocket dataSocket;
     private final PrintWriter out;
     private final BufferedReader in;
 
@@ -17,6 +20,7 @@ public class Client {
 
     public Client(Socket socket) throws IOException {
         this.socket = socket;
+        this.dataSocket = null;
         this.out = new PrintWriter(socket.getOutputStream(), true);
         this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         this.state = AuthState.NOT_AUTHENTICATED;
@@ -44,9 +48,18 @@ public class Client {
         return this.state;
     }
 
+    public ServerSocket getDataSocket() {
+        return this.dataSocket;
+    }
+
+    public void setDataSocket(ServerSocket dataSocket) {
+        this.dataSocket = dataSocket;
+    }
+
     public void setAuthState(AuthState state) {
         this.state = state;
     }
+    
 
     public void resetAuthState() {
         this.state = AuthState.NOT_AUTHENTICATED;

@@ -3,8 +3,6 @@ package univ.lille.sr.ftpserver.server;
 import univ.lille.sr.ftpserver.auth.UserAuth;
 import univ.lille.sr.ftpserver.client.Client;
 import univ.lille.sr.ftpserver.client.ClientHandler;
-import univ.lille.sr.ftpserver.cmd.Cmd;
-import univ.lille.sr.ftpserver.context.CmdContext;
 
 import java.io.IOException;
 import java.net.ServerSocket;
