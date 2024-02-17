@@ -72,6 +72,7 @@ public class ClientHandler extends Thread{
     public CmdContext createCurrrentCmdContext(PasvCmd pasvCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
+                .setDataHandler(this.dataHandler)
                 .build();
     }
 
