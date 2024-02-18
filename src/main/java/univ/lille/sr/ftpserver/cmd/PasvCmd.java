@@ -1,7 +1,9 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.util.List;
 
@@ -15,23 +17,28 @@ public class PasvCmd extends Cmd {
     public static final String PASV_TIMEOUT = "Timeout occurred while waiting for client connection.";
     public static final String ENTERING_PASV = "227 Entering Passive Mode";
     public static final String NOT_AUTHENTICATED = "530 Not logged in.";
+    public static final String IO_ERROR = "IO error: ";
+
     public PasvCmd(List<String> args) {
         super(args);
     }
 
     public void execute(CmdContext context) {
         Client con = context.getClient();
-        
+
         try {
             if (con.getAuthState() == AuthState.AUTHENTICATED) {
                 ServerSocket serverSocket = new ServerSocket(0);
                 int port = serverSocket.getLocalPort();
                 String ipAddress = serverSocket.getInetAddress().getHostAddress();
                 con.send(PasvCmd.ENTERING_PASV + " (" + ipAddress.replace('.', ',') + "," + (port >> 8) + "," + (port & 0xff) + ")");
-                
-                serverSocket.setSoTimeout(60000);
-                serverSocket.accept();
 
+                serverSocket.setSoTimeout(60000);
+                Socket s = serverSocket.accept();
+                new DataOutputStream(s.getOutputStream()).write(context.getDataHandler().getDataToSend(),
+                        0,
+                        context.getDataHandler().getDataToSend().length);
+                s.close();
                 serverSocket.close();
             }
             else {
@@ -41,7 +48,7 @@ public class PasvCmd extends Cmd {
         } catch (SocketTimeoutException e) {
             con.send(PasvCmd.PASV_TIMEOUT);
         } catch (IOException e) {
-            e.printStackTrace();
+            con.send(IO_ERROR + e.getMessage());
         }
     }
 
