@@ -83,4 +83,10 @@ public class ClientHandler extends Thread{
                 .setDataHandler(this.dataHandler)
                 .build();
     }
+
+    public CmdContext createCurrrentCmdContext(SystCmd listCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .build();
+    }
 }
