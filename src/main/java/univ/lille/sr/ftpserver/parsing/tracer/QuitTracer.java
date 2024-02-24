@@ -1,7 +1,7 @@
 package univ.lille.sr.ftpserver.parsing.tracer;
 
 import univ.lille.sr.ftpserver.cmd.Cmd;
-import univ.lille.sr.ftpserver.cmd.ListCmd;
+import univ.lille.sr.ftpserver.cmd.QuitCmd;
 
 import java.util.List;
 
@@ -15,6 +15,6 @@ public class QuitTracer implements ITracer{
 
     @Override
     public Cmd produceCmd(String message, List<String> args) {
-        return new ListCmd(args);
+        return new QuitCmd(args);
     }
 }
