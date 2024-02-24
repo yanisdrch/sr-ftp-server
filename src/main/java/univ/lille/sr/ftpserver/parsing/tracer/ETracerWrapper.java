@@ -5,8 +5,8 @@ public enum ETracerWrapper {
     PASS(new PasswordTracer()),
     PASV(new PasvTracer()),
     LIST(new ListTracer()),
-
-    PWD(new PwdTracer());
+    PWD(new PwdTracer()),
+    SYST(new SystTracer());
 
     private final ITracer tracer;
 
