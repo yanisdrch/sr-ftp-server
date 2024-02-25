@@ -37,9 +37,9 @@ public class ListCmd extends Cmd{
     @Override
     public void execute(CmdContext context) {
         if (context.getClient().getAuthState() == AuthState.AUTHENTICATED){
-            System.out.print(this.getDirectoryContent(context.getPath()));
+            System.out.print(this.getDirectoryContent(context.getRootPath()));
             context.getDataHandler().setDataToSend(
-                    this.getDirectoryContent(context.getPath()).getBytes(StandardCharsets.UTF_8)
+                    this.getDirectoryContent(context.getRootPath()).getBytes(StandardCharsets.UTF_8)
             );
             context.getClient().send(DATA_TRANSFER_OK);
         }else{

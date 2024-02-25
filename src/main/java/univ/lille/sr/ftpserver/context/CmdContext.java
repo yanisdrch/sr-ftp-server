@@ -6,16 +6,18 @@ import univ.lille.sr.ftpserver.data.DataHandler;
 
 
 public class CmdContext {
-    private Client client;
-    private UserAuth userAuth;
-    private String path;
-    private DataHandler dataHandler;
+    private final Client client;
+    private final UserAuth userAuth;
+    private final String rootPath;
+    private String currentPath;
+    private final DataHandler dataHandler;
 
-    public CmdContext(Client client, UserAuth userAuth, String path, DataHandler dataHandler) {
+    public CmdContext(Client client, UserAuth userAuth, String path, DataHandler dataHandler, String currentPath) {
         this.client = client;
         this.userAuth = userAuth;
-        this.path = path;
+        this.rootPath = path;
         this.dataHandler = dataHandler;
+        this.currentPath = currentPath;
     }
 
     public Client getClient() {
@@ -25,11 +27,15 @@ public class CmdContext {
     public UserAuth getUserAuth() {
         return this.userAuth;
     }
-    public String getPath() {
-        return this.path;
+    public String getRootPath() {
+        return this.rootPath;
     }
 
     public DataHandler getDataHandler() {
         return this.dataHandler;
+    }
+
+    public String getCurrentPath() {
+        return this.currentPath;
     }
 }
