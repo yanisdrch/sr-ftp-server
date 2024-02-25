@@ -1,5 +1,6 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import univ.lille.sr.ftpserver.auth.AuthState;
 import univ.lille.sr.ftpserver.client.Client;
 import univ.lille.sr.ftpserver.client.ClientHandler;
 import univ.lille.sr.ftpserver.context.CmdContext;
@@ -20,7 +21,11 @@ public class PwdCmd extends Cmd{
     @Override
     public void execute(CmdContext context) {
         Client client = context.getClient();
-        client.send("257 \"" + context.getCurrentPath() + "\" is the current directory");
+        if (client.getAuthState() != AuthState.AUTHENTICATED) {
+            client.send("530 Not logged in.");
+        }else{
+            client.send("257 \"" + context.getCurrentPath() + "\" is the current directory");
+        }
     }
 
     @Override
