@@ -2,6 +2,7 @@ package univ.lille.sr.ftpserver.context;
 
 import univ.lille.sr.ftpserver.auth.UserAuth;
 import univ.lille.sr.ftpserver.client.Client;
+import univ.lille.sr.ftpserver.client.ClientHandler;
 import univ.lille.sr.ftpserver.data.DataHandler;
 
 public class CmdContextBuilder {
@@ -10,6 +11,7 @@ public class CmdContextBuilder {
     private String rootPath = null;
     private String currentPath = null;
     private DataHandler dataHandler = null;
+    private ClientHandler clientHandler = null;
 
     public CmdContextBuilder setClient(Client client) {
         this.client = client;
@@ -36,11 +38,17 @@ public class CmdContextBuilder {
         return this;
     }
 
+    public CmdContextBuilder setClientHandler(ClientHandler clientHandler) {
+        this.clientHandler = clientHandler;
+        return this;
+    }
+
     public CmdContext build() {
         return new CmdContext(this.client,
                 this.userAuth,
                 this.rootPath,
                 this.dataHandler,
-                this.currentPath);
+                this.currentPath,
+                this.clientHandler);
     }
 }
