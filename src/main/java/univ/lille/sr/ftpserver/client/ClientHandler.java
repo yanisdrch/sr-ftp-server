@@ -12,20 +12,22 @@ import java.io.IOException;
 public class ClientHandler extends Thread{
     private final MainServer server;
     private final Client client;
-    private String path;
+    private final String rootPath;
+    private String currentPath;
     private final DataHandler dataHandler;
 
-    public ClientHandler(MainServer server, Client client, String path){
+    public ClientHandler(MainServer server, Client client, String rootPath){
         this.server = server;
         this.client = client;
-        this.path = path;
+        this.rootPath = rootPath;
+        this.currentPath = "/";
         this.dataHandler = new DataHandler();
     }
 
     @Override
     public void run() {
         String input;
-        System.out.println(this.path);
+        System.out.println(this.rootPath);
         MessageParser parser = new MessageParser();
         try {
             while ((input = this.client.receive()) != null) {
@@ -79,7 +81,7 @@ public class ClientHandler extends Thread{
     public CmdContext createCurrrentCmdContext(ListCmd listCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
-                .setPath(this.path)
+                .setRootPath(this.rootPath)
                 .setDataHandler(this.dataHandler)
                 .build();
     }
@@ -87,6 +89,14 @@ public class ClientHandler extends Thread{
     public CmdContext createCurrrentCmdContext(QuitCmd userCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
+                .build();
+    }
+    
+    public CmdContext createCurrrentCmdContext(PwdCmd pwdCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setRootPath(this.rootPath)
+                .setCurrentPath(this.currentPath)
                 .build();
     }
 }

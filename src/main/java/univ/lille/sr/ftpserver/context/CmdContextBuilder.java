@@ -7,7 +7,8 @@ import univ.lille.sr.ftpserver.data.DataHandler;
 public class CmdContextBuilder {
     private Client client = null;
     private UserAuth userAuth = null;
-    private String path = null;
+    private String rootPath = null;
+    private String currentPath = null;
     private DataHandler dataHandler = null;
 
     public CmdContextBuilder setClient(Client client) {
@@ -20,8 +21,8 @@ public class CmdContextBuilder {
         return this;
     }
 
-    public CmdContextBuilder setPath(String path) {
-        this.path = path;
+    public CmdContextBuilder setRootPath(String path) {
+        this.rootPath = path;
         return this;
     }
 
@@ -30,7 +31,16 @@ public class CmdContextBuilder {
         return this;
     }
 
+    public CmdContextBuilder setCurrentPath(String currentPath) {
+        this.currentPath = currentPath;
+        return this;
+    }
+
     public CmdContext build() {
-        return new CmdContext(this.client, this.userAuth, this.path, this.dataHandler);
+        return new CmdContext(this.client,
+                this.userAuth,
+                this.rootPath,
+                this.dataHandler,
+                this.currentPath);
     }
 }
