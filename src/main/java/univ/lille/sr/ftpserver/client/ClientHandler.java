@@ -51,6 +51,10 @@ public class ClientHandler extends Thread{
         this.client.close();
     }
 
+    public void setCurrentPath(String currentPath) {
+        this.currentPath = currentPath;
+    }
+
     public CmdContext createCurrrentCmdContext(UserCmd userCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
@@ -91,6 +95,14 @@ public class ClientHandler extends Thread{
                 .setClient(this.client)
                 .setRootPath(this.rootPath)
                 .setCurrentPath(this.currentPath)
+                .build();
+    }
+
+    public CmdContext createCurrrentCmdContext(CdupCmd cdupCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setCurrentPath(this.currentPath)
+                .setClientHandler(this)
                 .build();
     }
 }
