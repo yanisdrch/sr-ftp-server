@@ -6,7 +6,8 @@ public enum ETracerWrapper {
     PASV(new PasvTracer()),
     LIST(new ListTracer()),
     QUIT(new QuitTracer()),
-    PWD(new PwdTracer());
+    PWD(new PwdTracer()),
+    SYST(new SystTracer());
 
     private final ITracer tracer;
 

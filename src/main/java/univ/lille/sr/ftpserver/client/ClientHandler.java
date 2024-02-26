@@ -99,4 +99,10 @@ public class ClientHandler extends Thread{
                 .setCurrentPath(this.currentPath)
                 .build();
     }
+        
+    public CmdContext createCurrrentCmdContext(SystCmd listCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .build();
+    }
 }
