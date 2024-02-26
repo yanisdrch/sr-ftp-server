@@ -86,6 +86,12 @@ public class ClientHandler extends Thread{
                 .build();
     }
 
+    public CmdContext createCurrrentCmdContext(QuitCmd userCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .build();
+    }
+    
     public CmdContext createCurrrentCmdContext(PwdCmd pwdCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
