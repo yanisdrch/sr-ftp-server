@@ -36,14 +36,13 @@ public class CdupCmd extends Cmd{
     }
 
     public String removeLast(String path) {
-        List<String> pathList = Arrays.asList(path.split("/"));
-        if (pathList.isEmpty()) {
+        List<String> pathList = Arrays.stream(path.split("/")).filter(s -> !s.isEmpty()).toList();
+        if (pathList.size() <= 1) {
             return "/";
         }
         return pathList.subList(0, pathList.size() - 1)
                 .stream()
-                .reduce((a, b) -> a + "/" + b)
-                .orElse(path);
+                .reduce("", (a, b) -> a + "/" + b);
     }
 
     @Override
