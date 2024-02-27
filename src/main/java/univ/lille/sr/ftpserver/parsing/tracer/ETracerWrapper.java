@@ -7,7 +7,8 @@ public enum ETracerWrapper {
     LIST(new ListTracer()),
 
     PWD(new PwdTracer()),
-    CDUP(new CdupTracer());
+    CDUP(new CdupTracer()),
+    CWD(new CwdTracer());
 
     private final ITracer tracer;
 
