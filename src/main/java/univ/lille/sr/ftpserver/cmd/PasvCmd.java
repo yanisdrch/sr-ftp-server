@@ -34,11 +34,14 @@ public class PasvCmd extends Cmd {
                 con.send(PasvCmd.ENTERING_PASV + " (" + ipAddress.replace('.', ',') + "," + (port >> 8) + "," + (port & 0xff) + ")");
 
                 serverSocket.setSoTimeout(60000);
-                Socket s = serverSocket.accept();
-                new DataOutputStream(s.getOutputStream()).write(context.getDataHandler().getDataToSend(),
+                Socket dataSocket = serverSocket.accept();
+                new DataOutputStream(dataSocket.getOutputStream()).write(context.getDataHandler().getDataToSend(),
                         0,
                         context.getDataHandler().getDataToSend().length);
-                s.close();
+                
+                // Ce n'est plus à PASV de fermer la connexion
+                // dataSocket.close();
+                
                 serverSocket.close();
             }
             else {
