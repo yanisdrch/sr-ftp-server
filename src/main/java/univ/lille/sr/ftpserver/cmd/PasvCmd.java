@@ -39,9 +39,7 @@ public class PasvCmd extends Cmd {
                         0,
                         context.getDataHandler().getDataToSend().length);
                 
-                // Ce n'est plus à PASV de fermer la connexion
-                // dataSocket.close();
-                
+                con.getDataSocket().close();
                 serverSocket.close();
             }
             else {
