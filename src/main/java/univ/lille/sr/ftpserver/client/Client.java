@@ -58,4 +58,7 @@ public class Client {
         this.state = AuthState.NOT_AUTHENTICATED;
     }
 
+    public Socket getSocket() {
+        return socket;
+    }
 }
