@@ -40,23 +40,6 @@ public class PasvCmd extends Cmd {
                 Socket dataSocket = serverSocket.accept();
                 con.setDataSocket(dataSocket);
 
-                String filePath = context.getFilePath();
-                if (filePath != null) {
-                    InputStream in = dataSocket.getInputStream();
-                    BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(filePath));
-
-                    byte[] buffer = new byte[4096];
-                    int bytesRead;
-                    while ((bytesRead = in.read(buffer)) != -1) {
-                        out.write(buffer, 0, bytesRead);
-                    }
-
-                    out.close();
-                    in.close();
-
-                    context.getClient().send("226 Transfer complete.");
-                }
-
                 dataSocket.close();
                 serverSocket.close();
             }

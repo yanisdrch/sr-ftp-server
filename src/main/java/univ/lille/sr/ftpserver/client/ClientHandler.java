@@ -15,6 +15,7 @@ public class ClientHandler extends Thread{
     private final String rootPath;
     private String currentPath;
     private final DataHandler dataHandler;
+    private String filePath;
 
     public ClientHandler(MainServer server, Client client, String rootPath){
         this.server = server;
@@ -22,6 +23,7 @@ public class ClientHandler extends Thread{
         this.rootPath = rootPath;
         this.currentPath = "/";
         this.dataHandler = new DataHandler();
+        this.filePath = null;
     }
 
     @Override
@@ -53,6 +55,10 @@ public class ClientHandler extends Thread{
 
     public void setCurrentPath(String currentPath) {
         this.currentPath = currentPath;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
     }
 
     public CmdContext createCurrrentCmdContext(UserCmd userCmd) {
@@ -88,6 +94,7 @@ public class ClientHandler extends Thread{
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .setDataHandler(this.dataHandler)
+                .setFilePath(this.filePath)
                 .build();
     }
 
