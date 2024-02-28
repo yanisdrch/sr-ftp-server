@@ -1,7 +1,10 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
@@ -35,11 +38,26 @@ public class PasvCmd extends Cmd {
 
                 serverSocket.setSoTimeout(60000);
                 Socket dataSocket = serverSocket.accept();
-                new DataOutputStream(dataSocket.getOutputStream()).write(context.getDataHandler().getDataToSend(),
-                        0,
-                        context.getDataHandler().getDataToSend().length);
-                
-                con.getDataSocket().close();
+                con.setDataSocket(dataSocket);
+
+                String filePath = context.getFilePath();
+                if (filePath != null) {
+                    InputStream in = dataSocket.getInputStream();
+                    BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(filePath));
+
+                    byte[] buffer = new byte[4096];
+                    int bytesRead;
+                    while ((bytesRead = in.read(buffer)) != -1) {
+                        out.write(buffer, 0, bytesRead);
+                    }
+
+                    out.close();
+                    in.close();
+
+                    context.getClient().send("226 Transfer complete.");
+                }
+
+                dataSocket.close();
                 serverSocket.close();
             }
             else {
