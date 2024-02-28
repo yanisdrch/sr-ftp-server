@@ -40,6 +40,8 @@ public void execute(CmdContext context) {
     } catch (IOException e) {
         context.getClient().send("425 Can't open data connection.");
     }
+    // TODO
+    context.getClient().send(TODO);
 }
 
     @Override
