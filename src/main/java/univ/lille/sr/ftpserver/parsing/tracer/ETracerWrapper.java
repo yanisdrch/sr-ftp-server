@@ -7,7 +7,8 @@ public enum ETracerWrapper {
     LIST(new ListTracer()),
     QUIT(new QuitTracer()),
     PWD(new PwdTracer()),
-    SYST(new SystTracer());
+    SYST(new SystTracer()),
+    STOR(new StoreTracer());
 
     private final ITracer tracer;
 
