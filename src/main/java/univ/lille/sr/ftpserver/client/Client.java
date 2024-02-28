@@ -7,6 +7,7 @@ import java.net.Socket;
 
 public class Client {
     private final Socket socket;
+    private Socket dataSocket;
     private final PrintWriter out;
     private final BufferedReader in;
 
@@ -41,11 +42,20 @@ public class Client {
         return this.state;
     }
 
+    public Socket getDataSocket() {
+        return this.dataSocket;
+    }
+
     public void setAuthState(AuthState state) {
         this.state = state;
+    }
+
+    public void setDataSocket(Socket dataSocket) {
+        this.dataSocket = dataSocket;
     }
 
     public void resetAuthState() {
         this.state = AuthState.NOT_AUTHENTICATED;
     }
+
 }
