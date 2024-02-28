@@ -48,4 +48,8 @@ public class Client {
     public void resetAuthState() {
         this.state = AuthState.NOT_AUTHENTICATED;
     }
+
+    public Socket getSocket() {
+        return socket;
+    }
 }
