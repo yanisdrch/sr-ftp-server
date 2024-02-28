@@ -22,7 +22,6 @@ public void execute(CmdContext context) {
     String filename = args.get(0); // Get the filename from the arguments
     try {
         Socket dataSocket = context.getClient().getDataSocket();
-        InputStream in = dataSocket.getInputStream();
         String fullPath = context.getCurrentPath() + "/" + filename;
         BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(fullPath));
 
@@ -40,10 +39,6 @@ public void execute(CmdContext context) {
     } catch (IOException e) {
         context.getClient().send("425 Can't open data connection.");
     }
-}
-
-    @Override
-    public CmdContext getCmdContext(ClientHandler clientHandler) {
         return clientHandler.createCurrrentCmdContext(this);
     }
 
