@@ -15,14 +15,14 @@ public class CmdContext {
     private final ClientHandler clientHandler;
     private String filePath;
 
-    public CmdContext(Client client, UserAuth userAuth, String path, DataHandler dataHandler, String currentPath, ClientHandler clientHandler) {
+    public CmdContext(Client client, UserAuth userAuth, String path, DataHandler dataHandler, String currentPath, ClientHandler clientHandler, String filePath) {
         this.client = client;
         this.userAuth = userAuth;
         this.rootPath = path;
         this.dataHandler = dataHandler;
         this.currentPath = currentPath;
         this.clientHandler = clientHandler;
-        this.filePath = null;
+        this.filePath = filePath;
     }
 
     public Client getClient() {
@@ -50,9 +50,5 @@ public class CmdContext {
 
     public String getFilePath() {
         return this.filePath;
-    }
-
-    public void setFilePath(String filePath) {
-        this.filePath = filePath;
     }
 }
