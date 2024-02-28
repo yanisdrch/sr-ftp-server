@@ -62,6 +62,15 @@ public class ClientHandler extends Thread{
                 .build();
     }
 
+    public CmdContext createCurrentCmdContext(StoreCmd storeCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setDataHandler(this.dataHandler)
+                .setRootPath(this.rootPath)
+                .setCurrentPath(this.currentPath)
+                .build();
+    }
+
     public CmdContext createCurrrentCmdContext(PasswordCmd passwordCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
