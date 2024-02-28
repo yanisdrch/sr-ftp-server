@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.Socket;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.Socket;
 import java.util.List;
 
 import univ.lille.sr.ftpserver.client.ClientHandler;
