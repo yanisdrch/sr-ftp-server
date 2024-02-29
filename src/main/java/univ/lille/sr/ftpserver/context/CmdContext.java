@@ -14,7 +14,6 @@ public class CmdContext {
     private final DataHandler dataHandler;
     private final ClientHandler clientHandler;
     private String filePath;
-    private String 
 
     public CmdContext(Client client, UserAuth userAuth, String path, DataHandler dataHandler, String currentPath, ClientHandler clientHandler, String filePath) {
         this.client = client;
