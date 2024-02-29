@@ -1,5 +1,8 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
 import univ.lille.sr.ftpserver.client.ClientHandler;
@@ -18,6 +21,19 @@ public class StoreCmd extends Cmd{
         String fullPath = context.getCurrentPath() + filename;
         context.getClientHandler().setFilePath(fullPath);
         context.getClient().send(COMMAND_OK);
+
+        // Read the file data and store it in the context
+        try (InputStream in = context.getClient().getDataSocket().getInputStream()) {
+            byte[] buffer = new byte[4096];
+            int bytesRead;
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            while ((bytesRead = in.read(buffer)) != -1) {
+                out.write(buffer, 0, bytesRead);
+            }
+            context.setFileData(out.toByteArray());
+        } catch (IOException e) {
+            // handle exception
+        }
     }
 
     @Override
