@@ -8,9 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.ListIterator;
 import java.util.stream.Stream;
 
 public class CwdCmd extends Cmd{
@@ -37,14 +35,12 @@ public class CwdCmd extends Cmd{
         ClientHandler clientHandler = context.getClientHandler();
         String concatenatedPath = concatPath( context.getCurrentPath(), this.args.get(0));
         String formattedPath = formatPath(concatenatedPath);
-        System.out.println("Formatted path: " + formattedPath);
 
         Path path = Paths.get(context.getRootPath() + formattedPath);
         boolean exists = Files.exists(path);
         boolean isDirectory = Files.isDirectory(path);
         if (exists && isDirectory) {
             clientHandler.setCurrentPath(formatDisplayPath(formattedPath));
-            System.out.println("Current path: " + formattedPath);
             client.send("250 \""+ formatDisplayPath(formattedPath) +"\" is the current directory.");
         } else {
             client.send(FAILED_TO_CHANGE_DIRECTORY);
@@ -69,9 +65,7 @@ public class CwdCmd extends Cmd{
     }
 
     private List<String> stringToList(String path) {
-        List<String> list = Stream.of(path.split("/")).filter(s -> !s.isEmpty()).toList();
-        System.out.println("List: " + list);
-        return list;
+        return Stream.of(path.split("/")).filter(s -> !s.isEmpty()).toList();
     }
 
     private String restructurePath(List<String> pathList) {
