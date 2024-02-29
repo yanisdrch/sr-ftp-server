@@ -18,13 +18,6 @@ public class CwdCmd extends Cmd{
     public static final String FAILED_TO_CHANGE_DIRECTORY = "550 Failed to change directory.";
     private String separator = "/";
 
-    public static void main(String[] args) {
-        String rootPath = "E:\\Master\\SR\\sr_projet_2_truyen_derouiche\\.";
-        String path = "\\\\src";
-        path = path.replace("\\\\", "/");
-        String concatenatedPath = rootPath + path;
-        System.out.println(path);
-    }
     public CwdCmd(List<String> args) {
         super(args);
         if (System.getProperty("os.name").startsWith("Windows")) {
