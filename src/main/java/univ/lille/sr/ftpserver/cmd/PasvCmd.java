@@ -41,7 +41,6 @@ public class PasvCmd extends Cmd {
                 Socket dataSocket = serverSocket.accept();
                 con.setDataSocket(dataSocket);
     
-                // If filePath is not null, read the file data from the dataSocket
                 if (con.getFilePath() != null) {
                     InputStream in = new BufferedInputStream(dataSocket.getInputStream());
                     FileOutputStream out = new FileOutputStream(con.getFilePath());
@@ -51,8 +50,6 @@ public class PasvCmd extends Cmd {
                         out.write(buffer, 0, bytesRead);
                     }
                     out.close();
-    
-                    // Set filePath to null after successfully storing the file
                     con.setFilePath(null);
                 }
     

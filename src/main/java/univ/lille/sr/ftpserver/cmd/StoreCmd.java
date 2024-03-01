@@ -1,8 +1,5 @@
 package univ.lille.sr.ftpserver.cmd;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.List;
 
 import univ.lille.sr.ftpserver.client.ClientHandler;
