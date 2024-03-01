@@ -31,7 +31,7 @@ public class CdupCmd extends Cmd{
             String currentPath = context.getCurrentPath();
             String newPath = removeLast(currentPath);
             context.getClientHandler().setCurrentPath(newPath);
-            client.send("250 \""+ currentPath +"\" is the current directory.");
+            client.send("250 \""+ newPath +"\" is the current directory.");
         }
     }
 
