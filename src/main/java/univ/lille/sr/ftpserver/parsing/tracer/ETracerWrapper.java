@@ -9,7 +9,8 @@ public enum ETracerWrapper {
     PWD(new PwdTracer()),
     CDUP(new CdupTracer()),
     QUIT(new QuitTracer()),
-    SYST(new SystTracer());
+    SYST(new SystTracer()),
+    CWD(new CwdTracer());
 
     private final ITracer tracer;
 

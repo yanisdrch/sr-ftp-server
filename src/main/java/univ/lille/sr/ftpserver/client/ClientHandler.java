@@ -117,4 +117,13 @@ public class ClientHandler extends Thread{
                 .setClientHandler(this)
                 .build();
     }
+
+    public CmdContext createCurrrentCmdContext(CwdCmd cwdCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setRootPath(this.rootPath)
+                .setCurrentPath(this.currentPath)
+                .setClientHandler(this)
+                .build();
+    }
 }
