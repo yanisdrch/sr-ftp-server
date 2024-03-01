@@ -35,6 +35,7 @@ public class CdupCmd extends Cmd{
         }
     }
 
+    
     public String removeLast(String path) {
         List<String> pathList = Arrays.stream(path.split("/")).filter(s -> !s.isEmpty()).toList();
         if (pathList.size() <= 1) {
