@@ -18,6 +18,7 @@ public class Client {
         this.out = new PrintWriter(socket.getOutputStream(), true);
         this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         this.state = AuthState.NOT_AUTHENTICATED;
+        filePath = null;
     }
 
     public void send(String message) {
@@ -50,7 +51,7 @@ public class Client {
         this.filePath = filePath;
 
     }
-    
+
     public void setAuthState(AuthState state) {
         this.state = state;
     }
