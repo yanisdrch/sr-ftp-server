@@ -1,5 +1,6 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.DataOutputStream;
 import java.io.FileOutputStream;
@@ -28,25 +29,40 @@ public class PasvCmd extends Cmd {
 
     public void execute(CmdContext context) {
         Client con = context.getClient();
-
+    
         try {
             if (con.getAuthState() == AuthState.AUTHENTICATED) {
                 ServerSocket serverSocket = new ServerSocket(0);
                 int port = serverSocket.getLocalPort();
                 String ipAddress = serverSocket.getInetAddress().getHostAddress();
                 con.send(PasvCmd.ENTERING_PASV + " (" + ipAddress.replace('.', ',') + "," + (port >> 8) + "," + (port & 0xff) + ")");
-
+    
                 serverSocket.setSoTimeout(60000);
                 Socket dataSocket = serverSocket.accept();
                 con.setDataSocket(dataSocket);
-
+    
+                // If filePath is not null, read the file data from the dataSocket
+                if (con.getFilePath() != null) {
+                    InputStream in = new BufferedInputStream(dataSocket.getInputStream());
+                    FileOutputStream out = new FileOutputStream(con.getFilePath());
+                    byte[] buffer = new byte[1024];
+                    int bytesRead;
+                    while ((bytesRead = in.read(buffer)) != -1) {
+                        out.write(buffer, 0, bytesRead);
+                    }
+                    out.close();
+    
+                    // Set filePath to null after successfully storing the file
+                    con.setFilePath(null);
+                }
+    
                 dataSocket.close();
                 serverSocket.close();
             }
             else {
                 con.send(PasvCmd.NOT_AUTHENTICATED);
             }
-
+    
         } catch (SocketTimeoutException e) {
             con.send(PasvCmd.PASV_TIMEOUT);
         } catch (IOException e) {

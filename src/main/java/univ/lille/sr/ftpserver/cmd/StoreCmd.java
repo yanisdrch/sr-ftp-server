@@ -16,9 +16,14 @@ public class StoreCmd extends Cmd{
         super(args);
     }
 
+    @Override
     public void execute(CmdContext context) {
-        // TODO
-        context.getClient().send("TODO");
+        if (!args.isEmpty()) {
+            context.getClient().setFilePath(args.get(0));
+            context.getClient().send("200 Command STOR okay, ready to receive " + args.get(0));
+        } else {
+            context.getClient().send("501 Syntax error in parameters or arguments.");
+        }
     }
 
     @Override
