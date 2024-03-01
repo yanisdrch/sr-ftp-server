@@ -9,6 +9,7 @@ public class Client {
     private final Socket socket;
     private final PrintWriter out;
     private final BufferedReader in;
+    private String filePath;
 
     private AuthState state;
 
@@ -41,6 +42,15 @@ public class Client {
         return this.state;
     }
 
+    public String getFilePath() {
+        return filePath;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
+
+    }
+    
     public void setAuthState(AuthState state) {
         this.state = state;
     }
