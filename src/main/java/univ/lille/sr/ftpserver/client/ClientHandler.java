@@ -69,6 +69,15 @@ public class ClientHandler extends Thread{
                 .build();
     }
 
+    public CmdContext createCurrrentCmdContext(StoreCmd storeCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setDataHandler(this.dataHandler)
+                .setRootPath(this.rootPath)
+                .setCurrentPath(this.currentPath)
+                .build();
+    }
+
     public CmdContext createCurrrentCmdContext(UnknownCmd uCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
@@ -93,7 +102,7 @@ public class ClientHandler extends Thread{
                 .build();
     }
 
-    public CmdContext createCurrrentCmdContext(QuitCmd userCmd) {
+    public CmdContext createCurrrentCmdContext(QuitCmd quitCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .build();
@@ -107,7 +116,7 @@ public class ClientHandler extends Thread{
                 .build();
     }
 
-    public CmdContext createCurrrentCmdContext(SystCmd listCmd) {
+    public CmdContext createCurrrentCmdContext(SystCmd systCmd) {
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .build();

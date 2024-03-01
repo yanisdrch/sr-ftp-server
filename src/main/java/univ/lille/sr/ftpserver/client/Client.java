@@ -10,6 +10,7 @@ public class Client {
     private final PrintWriter out;
     private final BufferedReader in;
     private String filePath;
+    private Socket dataSocket;
 
     private AuthState state;
 
@@ -47,9 +48,17 @@ public class Client {
         return filePath;
     }
 
+    public Socket getSocket() {
+        return socket;
+    }
+
     public void setFilePath(String filePath) {
         this.filePath = filePath;
 
+    }
+
+    public void setDataSocket(Socket dataSocket) {
+        this.dataSocket = dataSocket;
     }
 
     public void setAuthState(AuthState state) {
