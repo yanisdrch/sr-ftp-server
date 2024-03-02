@@ -1,16 +1,19 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import univ.lille.sr.ftpserver.auth.AuthState;
+import univ.lille.sr.ftpserver.client.Client;
+import univ.lille.sr.ftpserver.client.ClientHandler;
+import univ.lille.sr.ftpserver.context.CmdContext;
+import univ.lille.sr.ftpserver.data.DataModList;
+import univ.lille.sr.ftpserver.data.DataModReceive;
+import univ.lille.sr.ftpserver.data.DataModSend;
+
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.util.List;
-
-import univ.lille.sr.ftpserver.auth.AuthState;
-import univ.lille.sr.ftpserver.client.Client;
-import univ.lille.sr.ftpserver.client.ClientHandler;
-import univ.lille.sr.ftpserver.context.CmdContext;
 
 
 public class PasvCmd extends Cmd {
@@ -35,9 +38,7 @@ public class PasvCmd extends Cmd {
 
                 serverSocket.setSoTimeout(60000);
                 Socket s = serverSocket.accept();
-                new DataOutputStream(s.getOutputStream()).write(context.getDataHandler().getDataToSend(),
-                        0,
-                        context.getDataHandler().getDataToSend().length);
+                context.getDataHandler().getDataMod().processExecution(s, this, context);
                 s.close();
                 serverSocket.close();
             }
@@ -62,5 +63,19 @@ public class PasvCmd extends Cmd {
     @Override
     public String toString() {
         return "PasvCmd [args=" + args + "]";
+    }
+
+    public void processExecution(DataModList mod, Socket socket, CmdContext context) throws IOException {
+        new DataOutputStream(socket.getOutputStream()).write(context.getDataHandler().getDataToSend(),
+                0,
+                context.getDataHandler().getDataToSend().length);
+    }
+
+    public void processExecution(DataModReceive mod, Socket socket, CmdContext context) {
+        System.out.println("RECEIVE mod execution");
+    }
+
+    public void processExecution(DataModSend mod, Socket socket, CmdContext context) {
+        System.out.println("SEND mod execution");
     }
 }

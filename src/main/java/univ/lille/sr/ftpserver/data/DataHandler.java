@@ -1,6 +1,7 @@
 package univ.lille.sr.ftpserver.data;
 
 public class DataHandler {
+    private ADataMod dataMod;
     private byte[] data_to_send;
 
     public byte[] getDataToSend() {
@@ -9,5 +10,13 @@ public class DataHandler {
 
     public void setDataToSend(byte[] data_to_send) {
         this.data_to_send = data_to_send;
+    }
+
+    public ADataMod getDataMod() {
+        return this.dataMod;
+    }
+
+    public void setDataMod(ADataMod dataModSend) {
+        this.dataMod = dataModSend;
     }
 }
