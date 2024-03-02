@@ -3,6 +3,7 @@ package univ.lille.sr.ftpserver.cmd;
 import univ.lille.sr.ftpserver.auth.AuthState;
 import univ.lille.sr.ftpserver.client.ClientHandler;
 import univ.lille.sr.ftpserver.context.CmdContext;
+import univ.lille.sr.ftpserver.data.DataModList;
 
 import java.io.File;
 import java.io.IOException;
@@ -37,19 +38,29 @@ public class ListCmd extends Cmd{
     @Override
     public void execute(CmdContext context) {
         if (context.getClient().getAuthState() == AuthState.AUTHENTICATED){
-            System.out.print(this.getDirectoryContent(context.getRootPath()));
+            String formattedCurrentPath = this.formatDirectory(context.getRootPath(), context.getCurrentPath());
             context.getDataHandler().setDataToSend(
-                    this.getDirectoryContent(context.getRootPath()).getBytes(StandardCharsets.UTF_8)
+                    this.getDirectoryContent(formattedCurrentPath).getBytes(StandardCharsets.UTF_8)
             );
+            context.getDataHandler().setDataMod(new DataModList());
             context.getClient().send(DATA_TRANSFER_OK);
         }else{
             context.getClient().send(NOT_LOGGED_IN);
         }
     }
 
+
     @Override
     public CmdContext getCmdContext(ClientHandler clientHandler) {
         return clientHandler.createCurrrentCmdContext(this);
+    }
+
+    private String formatDirectory(String rootPath, String currentPath){
+        String formattedCurrentPath = currentPath;
+        if(System.getProperty("os.name").contains("Windows")){
+            formattedCurrentPath = formattedCurrentPath.replace("\\", "/");
+        }
+        return rootPath + formattedCurrentPath;
     }
 
     private String getDirectoryContent(String directory){

@@ -86,6 +86,7 @@ public class ClientHandler extends Thread{
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .setRootPath(this.rootPath)
+                .setCurrentPath(this.currentPath)
                 .setDataHandler(this.dataHandler)
                 .build();
     }
