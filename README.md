@@ -1,6 +1,6 @@
 Implementatiton Protocole FTP pour un Serveur dans le cadre du cours de Système Répartis 1 à l'Université de Lille.
 Truyen Victor - Yanis Derouiche  
-28/02/24  
+28/02/24
 
 # Introduction
 
@@ -20,8 +20,38 @@ Ce projet a pour but d'implémenter un server respectant le protocole FTP. Le se
 | Cdup     | ✅ Implémenté !                                                 |
 | Cwd      | ✅ Implémenté !                                                 |
 | Pwd      | ✅ Implémenté !                                                 |
-| Stor     | ❌ Non Implémenté !                                             |
+| Stor     | ✅ Non Implémenté !                                             |
 | Retr     | ❌ Non Implémenté !                                             |
+
+# Clonage du projet
+Tout d'abord, il faudra cloner le dépôt git à l'adresse suivante : https://gitlab.univ-lille.fr/yanis.derouiche.etu/sr_projet_2_truyen_derouiche
+
+Cliquez sur le bouton `Code` en haut à droite, puis `Clone with SSh` ou bien `Clone with HTTPS`.
+
+Une fois ce lien copié, ouvrez votre terminal et tapez la commande :
+
+    git clone [lien_copié]
+
+Enfin, entrez dans le projet avec la commande :
+
+    cd sr_projet_2_truyen_derouiche
+
+# Lancement du serveur FTP
+Vérifiez que vous êtes bien à la racine du projet (vous devriez notamment voir un répertoire src et ce fichier README).
+
+**Lancez un build**
+
+    mvn package
+
+Cette dernière coommande créera un fichier TreeFtp.jar dans le dossier target. Vous pouvez y accéder avec la commande :  
+    
+    cd target
+
+Et enfin pour lancez le serveur FTP :
+
+    java -jar FtpServer.jar
+
+
 
 # Architecture
 ## Core 
