@@ -1,5 +1,17 @@
 package univ.lille.sr.ftpserver.cmd;
 
+import java.io.BufferedInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
+import java.util.List;
+import java.io.FileInputStream;
+
 import univ.lille.sr.ftpserver.auth.AuthState;
 import univ.lille.sr.ftpserver.client.Client;
 import univ.lille.sr.ftpserver.client.ClientHandler;
@@ -7,16 +19,6 @@ import univ.lille.sr.ftpserver.context.CmdContext;
 import univ.lille.sr.ftpserver.data.DataModList;
 import univ.lille.sr.ftpserver.data.DataModReceive;
 import univ.lille.sr.ftpserver.data.DataModSend;
-
-import java.io.BufferedInputStream;
-import java.io.DataOutputStream;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.SocketTimeoutException;
-import java.util.List;
-
 
 public class PasvCmd extends Cmd {
     public static final String PASV_TIMEOUT = "Timeout occurred while waiting for client connection.";
@@ -47,15 +49,12 @@ public class PasvCmd extends Cmd {
             else {
                 con.send(PasvCmd.NOT_AUTHENTICATED);
             }
-
         } catch (SocketTimeoutException e) {
             con.send(PasvCmd.PASV_TIMEOUT);
         } catch (IOException e) {
             con.send(IO_ERROR + e.getMessage());
         }
     }
-
-
 
     @Override
     public CmdContext getCmdContext(ClientHandler clientHandler) {
@@ -75,6 +74,22 @@ public class PasvCmd extends Cmd {
 
     public void processExecution(DataModReceive mod, Socket socket, CmdContext context) {
         System.out.println("RECEIVE mod execution");
+        File file = new File(context.getDataHandler().getFileNamePathToReceive());
+        File parentDir = file.getParentFile();
+        if (parentDir != null) {
+            parentDir.mkdirs();
+        }
+        try (InputStream in = new BufferedInputStream(socket.getInputStream());
+             FileOutputStream out = new FileOutputStream(file)) {
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+            while ((bytesRead = in.read(buffer)) != -1) {
+                out.write(buffer, 0, bytesRead);
+            }
+            out.flush();
+        } catch (IOException e) {
+            System.err.println("Error while processing execution: " + e.getMessage());
+        }
     }
 
     public void processExecution(DataModSend mod, Socket socket, CmdContext context) throws IOException {

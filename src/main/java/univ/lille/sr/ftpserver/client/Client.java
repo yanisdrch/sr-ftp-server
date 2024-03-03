@@ -40,6 +40,9 @@ public class Client {
     public AuthState getAuthState() {
         return this.state;
     }
+    public Socket getSocket() {
+        return socket;
+    }
 
     public void setAuthState(AuthState state) {
         this.state = state;
