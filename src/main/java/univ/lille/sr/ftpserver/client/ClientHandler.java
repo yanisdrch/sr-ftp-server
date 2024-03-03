@@ -79,6 +79,8 @@ public class ClientHandler extends Thread{
         return new CmdContextBuilder()
                 .setClient(this.client)
                 .setDataHandler(this.dataHandler)
+                .setRootPath(this.rootPath)
+                .setCurrentPath(this.currentPath)
                 .build();
     }
 
@@ -125,6 +127,15 @@ public class ClientHandler extends Thread{
                 .setRootPath(this.rootPath)
                 .setCurrentPath(this.currentPath)
                 .setClientHandler(this)
+                .build();
+    }
+
+    public CmdContext createCurrrentCmdContext(RetrCmd retrCmd) {
+        return new CmdContextBuilder()
+                .setClient(this.client)
+                .setRootPath(this.rootPath)
+                .setCurrentPath(this.currentPath)
+                .setDataHandler(this.dataHandler)
                 .build();
     }
 }

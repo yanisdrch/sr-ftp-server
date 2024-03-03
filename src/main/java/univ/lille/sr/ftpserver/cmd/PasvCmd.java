@@ -8,7 +8,9 @@ import univ.lille.sr.ftpserver.data.DataModList;
 import univ.lille.sr.ftpserver.data.DataModReceive;
 import univ.lille.sr.ftpserver.data.DataModSend;
 
+import java.io.BufferedInputStream;
 import java.io.DataOutputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -75,7 +77,21 @@ public class PasvCmd extends Cmd {
         System.out.println("RECEIVE mod execution");
     }
 
-    public void processExecution(DataModSend mod, Socket socket, CmdContext context) {
+    public void processExecution(DataModSend mod, Socket socket, CmdContext context) throws IOException {
         System.out.println("SEND mod execution");
+        String filePath = context.getDataHandler().getFileNamePathToSend();
+        FileInputStream fis = new FileInputStream(filePath);
+        BufferedInputStream bis = new BufferedInputStream(fis);
+        DataOutputStream dos = new DataOutputStream(socket.getOutputStream());
+
+        byte[] buffer = new byte[8192];
+        int bytesRead;
+        while ((bytesRead = bis.read(buffer)) != -1) {
+            dos.write(buffer, 0, bytesRead);
+        }
+        dos.flush();
+        dos.close();
+        bis.close();
+        fis.close();
     }
 }

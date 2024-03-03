@@ -2,6 +2,7 @@ package univ.lille.sr.ftpserver.data;
 
 public class DataHandler {
     private ADataMod dataMod;
+    private String fileNamePathToSend;
     private byte[] data_to_send;
 
     public byte[] getDataToSend() {
@@ -18,5 +19,13 @@ public class DataHandler {
 
     public void setDataMod(ADataMod dataModSend) {
         this.dataMod = dataModSend;
+    }
+
+    public void setFileNamePathToSend(String fileNamePathToSend) {
+        this.fileNamePathToSend = fileNamePathToSend;
+    }
+
+    public String getFileNamePathToSend() {
+        return this.fileNamePathToSend;
     }
 }
