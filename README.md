@@ -55,6 +55,10 @@ Et enfin pour lancez le serveur FTP :
 
     java -jar FtpServer.jar
 
+# Vidéo de démonstration
+
+Une vidéo de démonstration détaillant l'utilisation des commandes dans la pratique est disponible à la racine du projet. Le fichier se nomm `video_demonstration.mp4`.
+
 # Utilisation des commandes
 
 ## User (`USER`)
