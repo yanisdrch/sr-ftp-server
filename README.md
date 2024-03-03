@@ -145,3 +145,7 @@ Utilisation : `RETR [filename]` puis `PASV`
 - la classe `CmdContext` permet d'obtenir les informations nécessaires pour exécuter une commande, elle permet de stocker les informations nécessaires pour exécuter une commande.
 Elle obtenanable par la fonction *createCurrrentCmdContext* de la classe *ClientHandler* en fonction de la commande envoyée par le client.
 Cette méthode utilise un builder pour construire un objet *CmdContext* avec uniquement les informations nécessaires pour exécuter la commande.
+
+# UML
+
+L'UML est disponible dans le répertoire `uml` à la racine du projet. Le fichier se nomme `UML_SR2_Projet.svg`.
